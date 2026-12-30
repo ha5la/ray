@@ -19,13 +19,14 @@ jobs:
   build:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         include:
 #        - asset_name: ray-macos-amd64
 #          os: macos-latest
 #          artifact_name: build/ray.compact
         - asset_name: ray-windows-x86.exe
-          os: windows-latest
+          os: windows-2022
           artifact_name: build/MinSizeRel/ray.exe
           platform: Win32
           generator: "Visual Studio 17 2022"
@@ -81,8 +82,41 @@ jobs:
         asset_name: ${{ matrix.asset_name }}
         tag: ${{ github.ref }}
 
+  build-aarch64:
+    runs-on: ubuntu-24.04-arm
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Build
+      working-directory: aarch64
+      run: |
+        gcc -c ray.S
+        objcopy -O binary -j .text ray.o ray
+        chmod +x ray
+
+    - name: Test
+      working-directory: aarch64
+      run: |
+        ./ray > tracement.ppm
+        echo "a0e1018d6fd8cb9567cae14134aa6e262186cb112bfc16e235b2796c9bed612a  tracement.ppm" | sha256sum -c
+
+    - uses: actions/upload-artifact@v4
+      with:
+        name: artifact-aarch64
+        path: aarch64/ray
+
+    - name: Release
+      uses: svenstaro/upload-release-action@v2
+      if: startsWith(github.ref, 'refs/tags/v')
+      with:
+        repo_token: ${{ secrets.GITHUB_TOKEN }}
+        file: aarch64/ray
+        asset_name: ray-linux-aarch64
+        tag: ${{ github.ref }}
+
   measure:
-    needs: build
+    needs: [build, build-aarch64]
     runs-on: ubuntu-latest
 
     steps:

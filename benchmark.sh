@@ -1,8 +1,8 @@
 #!/bin/sh -uex
 
 U=artifact-ubuntu-latest
-W=artifact-windows-latest
-M=artifact-macos-latest
+W=artifact-windows-2022
+A=artifact-aarch64
 
 eval $(size "$U/ray-single" | awk '/ray-single/ { print "export TEXT=" $1 " DATA=" $2 " BSS=" $3 }')
 
@@ -23,9 +23,9 @@ cat << EOF
         "value": $(stat --format=%s "$W/MinSizeRel/ray.exe")
     },
     {
-        "name": "Benchmark - MacOS Executable Size",
+        "name": "Benchmark - aarch64 Executable Size",
         "unit": "Bytes",
-        "value": $(stat --format=%s "$M/ray.compact")
+        "value": $(stat --format=%s "$A/ray")
     },
     {
         "name": "Benchmark - text Size",
