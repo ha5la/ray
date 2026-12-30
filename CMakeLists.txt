@@ -157,6 +157,9 @@ else()
 		target_compile_options(libray PUBLIC
 			-m32 -mregparm=3
 			-fno-align-loops -fno-align-labels -fno-align-jumps
+			-malign-data=abi
+			-fno-schedule-insns2 -fno-tree-loop-optimize -fno-gcse -fno-caller-saves
+			-fno-tree-pta -fno-tree-dse -fno-if-conversion
 		)
 		target_link_options(libray INTERFACE
 			-m32
