@@ -8,7 +8,7 @@ eval $(size "$U/ray-single" | awk '/ray-single/ { print "export TEXT=" $1 " DATA
 
 export WIDTH=64 HEIGHT=64
 chmod +x "$U/ray-single"
-CYCLES=$(valgrind --tool=cachegrind "$U/ray-single" 2>&1 | awk '/I   refs:/ { gsub(",", "", $4); print $4 }')
+CYCLES=$(valgrind --tool=cachegrind "$U/ray-single" 2>&1 | awk '/I +refs:/ { gsub(",", "", $4); print $4 }')
 
 cat << EOF
 [
