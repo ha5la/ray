@@ -1,6 +1,6 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1647729790737,
-  "repoUrl": "https://github.com/LaszloAshin/ray",
+  "lastUpdate": 1798658929271,
+  "repoUrl": "https://github.com/ha5la/ray",
   "entries": {
     "Benchmark": [
       {
@@ -10990,6 +10990,65 @@ window.BENCHMARK_DATA = {
           {
             "name": "Benchmark - CPU Cycles",
             "value": 923013322,
+            "unit": "Cycles"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "laszlo@ashin.hu",
+            "name": "Laszlo Ashin",
+            "username": "ha5la"
+          },
+          "committer": {
+            "email": "laszlo@ashin.hu",
+            "name": "Laszlo Ashin",
+            "username": "ha5la"
+          },
+          "distinct": true,
+          "id": "d8fd35a3a6f04bddea0207a6b9d9aa3aee1ea7fe",
+          "message": "Parse the instruction count of newer valgrind versions\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-30T20:27:23+01:00",
+          "tree_id": "914b60b48f32df18d4d7202322d0dcc23e9780c0",
+          "url": "https://github.com/ha5la/ray/commit/d8fd35a3a6f04bddea0207a6b9d9aa3aee1ea7fe"
+        },
+        "date": 1798658928858,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Benchmark - Executable Size",
+            "value": 3032,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - Win32 Executable Size",
+            "value": 3758,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - aarch64 Executable Size",
+            "value": 876,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - text Size",
+            "value": 4574,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - data Size",
+            "value": 336,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - bss Size",
+            "value": 4,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - CPU Cycles",
+            "value": 910126296,
             "unit": "Cycles"
           }
         ]
