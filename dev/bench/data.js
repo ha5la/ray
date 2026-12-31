@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798658929271,
+  "lastUpdate": 1798717969299,
   "repoUrl": "https://github.com/ha5la/ray",
   "entries": {
     "Benchmark": [
@@ -11029,6 +11029,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "Benchmark - aarch64 Executable Size",
             "value": 876,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - text Size",
+            "value": 4574,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - data Size",
+            "value": 336,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - bss Size",
+            "value": 4,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - CPU Cycles",
+            "value": 910126296,
+            "unit": "Cycles"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "laszlo@ashin.hu",
+            "name": "Laszlo Ashin",
+            "username": "ha5la"
+          },
+          "committer": {
+            "email": "laszlo@ashin.hu",
+            "name": "Laszlo Ashin",
+            "username": "ha5la"
+          },
+          "distinct": true,
+          "id": "b4459dcacb0c0d887fcd3cf9676fecea40723f64",
+          "message": "Build the i386 assembly executable in CI and benchmark its size\n\nTest by PSNR against the C++ render, as x87 results may depend on the\nCPU vendor.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T12:50:16+01:00",
+          "tree_id": "29a2073a43fb8b1bfc31958e9fe5ee397fac306b",
+          "url": "https://github.com/ha5la/ray/commit/b4459dcacb0c0d887fcd3cf9676fecea40723f64"
+        },
+        "date": 1798717968829,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Benchmark - Executable Size",
+            "value": 3032,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - Win32 Executable Size",
+            "value": 3758,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - aarch64 Executable Size",
+            "value": 876,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - i386 assembly Executable Size",
+            "value": 635,
             "unit": "Bytes"
           },
           {
