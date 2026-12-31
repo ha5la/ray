@@ -99,7 +99,7 @@ jobs:
       working-directory: aarch64
       run: |
         ./ray > tracement.ppm
-        echo "a0e1018d6fd8cb9567cae14134aa6e262186cb112bfc16e235b2796c9bed612a  tracement.ppm" | sha256sum -c
+        echo "c14c519183cab2ea3cfda95c9ae020ee80d43b7ea7f3bde6f415fc7e572039ba  tracement.ppm" | sha256sum -c
 
     - uses: actions/upload-artifact@v4
       with:
