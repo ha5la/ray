@@ -3,6 +3,7 @@
 U=artifact-ubuntu-latest
 W=artifact-windows-2022
 A=artifact-aarch64
+I=artifact-i386
 
 eval $(size "$U/ray-single" | awk '/ray-single/ { print "export TEXT=" $1 " DATA=" $2 " BSS=" $3 }')
 
@@ -26,6 +27,11 @@ cat << EOF
         "name": "Benchmark - aarch64 Executable Size",
         "unit": "Bytes",
         "value": $(stat --format=%s "$A/ray")
+    },
+    {
+        "name": "Benchmark - i386 assembly Executable Size",
+        "unit": "Bytes",
+        "value": $(stat --format=%s "$I/ray")
     },
     {
         "name": "Benchmark - text Size",
