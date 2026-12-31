@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798720231138,
+  "lastUpdate": 1798739607489,
   "repoUrl": "https://github.com/ha5la/ray",
   "entries": {
     "Benchmark": [
@@ -11137,6 +11137,70 @@ window.BENCHMARK_DATA = {
           "url": "https://github.com/ha5la/ray/commit/0b20f2a15df2276e7ff3656355ea937ef7bc40ec"
         },
         "date": 1798720230006,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Benchmark - Executable Size",
+            "value": 3032,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - Win32 Executable Size",
+            "value": 3758,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - aarch64 Executable Size",
+            "value": 772,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - i386 assembly Executable Size",
+            "value": 635,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - text Size",
+            "value": 4574,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - data Size",
+            "value": 336,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - bss Size",
+            "value": 4,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - CPU Cycles",
+            "value": 910126296,
+            "unit": "Cycles"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "laszlo@ashin.hu",
+            "name": "Laszlo Ashin",
+            "username": "ha5la"
+          },
+          "committer": {
+            "email": "laszlo@ashin.hu",
+            "name": "Laszlo Ashin",
+            "username": "ha5la"
+          },
+          "distinct": true,
+          "id": "0b20f2a15df2276e7ff3656355ea937ef7bc40ec",
+          "message": "Shrink the aarch64 executable from 876 to 772 bytes\n\nBehavioural: port ideas from the i386 version: solve for 1/t, expand the\nconstants to floats at start, normalise in isect, 1/r^2 light falloff.\nThe image changes slightly, so update its hash in CI.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T13:28:48+01:00",
+          "tree_id": "565aad9a7c2d4e6eae06360518a32d42d3a24800",
+          "url": "https://github.com/ha5la/ray/commit/0b20f2a15df2276e7ff3656355ea937ef7bc40ec"
+        },
+        "date": 1798739606703,
         "tool": "customSmallerIsBetter",
         "benches": [
           {
