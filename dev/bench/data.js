@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798739607489,
+  "lastUpdate": 1798740633430,
   "repoUrl": "https://github.com/ha5la/ray",
   "entries": {
     "Benchmark": [
@@ -11221,6 +11221,70 @@ window.BENCHMARK_DATA = {
           {
             "name": "Benchmark - i386 assembly Executable Size",
             "value": 635,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - text Size",
+            "value": 4574,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - data Size",
+            "value": 336,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - bss Size",
+            "value": 4,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - CPU Cycles",
+            "value": 910126296,
+            "unit": "Cycles"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "laszlo@ashin.hu",
+            "name": "Laszlo Ashin",
+            "username": "ha5la"
+          },
+          "committer": {
+            "email": "laszlo@ashin.hu",
+            "name": "Laszlo Ashin",
+            "username": "ha5la"
+          },
+          "distinct": true,
+          "id": "9e65fe02eca284bcb3957ae8774390a28967b5df",
+          "message": "Fix black pixels in the i386 assembly render\n\nBehavioural: a bounced ray that hits nothing divided by zero, and the\nNaN turned the whole pixel black. End the sample there instead.\nCosts 5 bytes. Tighten the PSNR threshold so CI catches it.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+          "timestamp": "2026-12-31T19:08:28+01:00",
+          "tree_id": "2650a4625346381c4f1cbce3d3920f0608344e93",
+          "url": "https://github.com/ha5la/ray/commit/9e65fe02eca284bcb3957ae8774390a28967b5df"
+        },
+        "date": 1798740632866,
+        "tool": "customSmallerIsBetter",
+        "benches": [
+          {
+            "name": "Benchmark - Executable Size",
+            "value": 3032,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - Win32 Executable Size",
+            "value": 3758,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - aarch64 Executable Size",
+            "value": 772,
+            "unit": "Bytes"
+          },
+          {
+            "name": "Benchmark - i386 assembly Executable Size",
+            "value": 640,
             "unit": "Bytes"
           },
           {
