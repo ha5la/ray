@@ -54,7 +54,7 @@ exit:	mov	al, 1
 
 next:	cmp	byte ptr [MW+15], 0x3f
 	ja	trace
-	dec	ebx
+miss:	dec	ebx
 	jnz	sample
 	cvtps2dq xmm7, xmm7
 	packssdw xmm7, xmm7
@@ -87,6 +87,8 @@ sample:	mov	eax, edi
 	movaps	[MW], xmm1
 	movups	xmm0, [F(camera)]
 trace:	call	isect
+	cmp	[T], ecx
+	je	miss
 	movaps	P, xmm0
 	movaps	xmm4, xmm3
 	dpps	xmm4, xmm1, 0x7f

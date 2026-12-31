@@ -148,7 +148,7 @@ jobs:
         reference = open("tracement.ppm", "rb").read()[-3072000:]
         psnr = 10 * math.log10(255**2 * 3072000 / sum((a - b)**2 for a, b in zip(ours[16:], reference)))
         print("PSNR", psnr)
-        assert psnr > 31.9
+        assert psnr > 32.2
         EOF
 
     - uses: actions/upload-artifact@v4
